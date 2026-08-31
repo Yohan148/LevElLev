@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Likouté Téfilot — Lev El Lev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="solid">
+  <div class="wrap navrow">
+    <div class="brandmark">
+      <img src="assets/logo.png" alt="Lev El Lev" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="brandmark-fallback">
+        <span class="he">לב אל לב</span>
+        <span class="sub"><span class="he-sub">תפילה בשביל אחר</span> · Tefila Bishvil Acher</span>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="tehilim.html">Tehilim</a></li>
+        <li><a href="tikoun-haklali.html">Tikoun HaKlali</a></li>
+        <li><a href="likoute-tefilot.html" class="active">Likouté Téfilot</a></li>
+        <li><a href="conseils-rabbi-nahman.html">Conseils</a></li>
+        <li><a href="temoignages.html">Témoignages</a></li>
+      </ul>
+    </nav>
+    <a href="connexion.html" class="nav-cta">Se connecter</a>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-photo"></div>
+  <div class="page-hero-inner">
+    <div class="page-eyebrow">ליקוטי תפילות</div>
+    <div class="page-title-he">ליקוטי תפילות</div>
+    <div class="page-title-fr">Likouté Téfilot</div>
+    <p class="page-lead">Des prières personnelles, dans l'esprit du recueil de Rabbi Nathan de Breslev — une pour chaque épreuve.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap intro-block">
+    <div class="kicker" style="font-size:14px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-deep);margin-bottom:14px;">D'où vient ce recueil</div>
+    <p>Le Likouté Téfilot est un recueil de prières composé par Rabbi Nathan de Breslev, principal disciple de Rabbi Nahman, qui transforma les enseignements du Likouté Moharan en supplications personnelles adressées directement à D.ieu.</p>
+    <p>Les téfilot ci-dessous s'inspirent de cet esprit — une conversation libre et intime avec D.ieu — et sont classées selon les six épreuves de la plateforme, pour que chacun trouve les mots adaptés à ce qu'il traverse.</p>
+  </div>
+</section>
+
+<section class="section" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="grid-portes" id="tefilotGrid">
+      <button class="porte" data-cat="zivug" style="cursor:pointer;width:100%;">
+        <div class="he">זיווג</div>
+        <div class="fr-title">Zivug</div>
+        <p>Une téfila pour trouver sa moitié.</p>
+      </button>
+      <button class="porte" data-cat="banim" style="cursor:pointer;width:100%;">
+        <div class="he">בנים</div>
+        <div class="fr-title">Banim</div>
+        <p>Une téfila pour accueillir un enfant.</p>
+      </button>
+      <button class="porte" data-cat="parnassa" style="cursor:pointer;width:100%;">
+        <div class="he">פרנסה</div>
+        <div class="fr-title">Parnassa</div>
+        <p>Une téfila pour la subsistance.</p>
+      </button>
+      <button class="porte" data-cat="refoua" style="cursor:pointer;width:100%;">
+        <div class="he">רפואה</div>
+        <div class="fr-title">Refoua</div>
+        <p>Une téfila pour la guérison.</p>
+      </button>
+      <button class="porte" data-cat="shalombayit" style="cursor:pointer;width:100%;">
+        <div class="he">שלום בית</div>
+        <div class="fr-title">Shalom Bayit</div>
+        <p>Une téfila pour la paix du foyer.</p>
+      </button>
+      <button class="porte" data-cat="hashpaa" style="cursor:pointer;width:100%;">
+        <div class="he">השפעה</div>
+        <div class="fr-title">Hashpa'a</div>
+        <p>Une téfila pour trouver sa voie.</p>
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="closing-he">הוּא נַעֲנֶה תְּחִלָּה</div>
+    <div class="foot-links">
+      <a href="tehilim.html">Tehilim</a>
+      <a href="tikoun-haklali.html">Tikoun HaKlali</a>
+      <a href="likoute-tefilot.html">Likouté Téfilot</a>
+      <a href="conseils-rabbi-nahman.html">Conseils</a>
+      <a href="temoignages.html">Témoignages</a>
+    </div>
+    <div class="copyright">לב אל לב — Tefila Bishvil Acher</div>
+  </div>
+</footer>
+
+<!-- Lecteur de téfila -->
+<div class="reader-overlay" id="readerOverlay">
+  <div class="reader-panel">
+    <button class="reader-close" id="readerClose" aria-label="Fermer">&times;</button>
+    <div class="reader-head">
+      <div class="reader-num" id="readerNum"></div>
+      <div class="reader-title" id="readerTitle"></div>
+    </div>
+    <div id="readerContent"></div>
+    <div class="reader-actions" style="justify-content:center;">
+      <button class="btn-ghost" id="readerCloseBottom">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const TEFILOT = {
+    zivug: {
+      heTitle: 'תְּפִלָּה עַל זִיווּג',
+      frTitle: 'Téfila — Zivug',
+      opening: 'יְהִי רָצוֹן מִלְּפָנֶיךָ',
+      text: `Maître du monde, Toi qui unis les âmes avant même leur naissance, aide-moi à ne pas perdre espoir dans cette attente. Donne-moi la patience de continuer à avancer, la clarté pour reconnaître ce qui est bon pour moi, et le courage de rester ouvert malgré les déceptions passées. Fais que je trouve, au moment juste, la personne avec qui construire une maison fondée sur la confiance et la paix. Et que ma prière, aujourd'hui, aide aussi celui ou celle qui, comme moi, attend encore.`
+    },
+    banim: {
+      heTitle: 'תְּפִלָּה עַל בָּנִים',
+      frTitle: 'Téfila — Banim',
+      opening: 'יְהִי רָצוֹן מִלְּפָנֶיךָ',
+      text: `Maître du monde, Toi qui ouvres la matrice et donnes la vie, entends la prière de celles et ceux qui attendent, parfois depuis longtemps, de tenir un enfant dans leurs bras. Donne la force de continuer à espérer même quand le corps et le cœur sont fatigués. Bénis chaque étape du chemin, visible ou invisible, et fais qu'elle mène à la joie. Que cette prière monte aussi pour la personne qui, au même moment, porte la même attente que moi.`
+    },
+    parnassa: {
+      heTitle: 'תְּפִלָּה עַל פַּרְנָסָה',
+      frTitle: 'Téfila — Parnassa',
+      opening: 'יְהִי רָצוֹן מִלְּפָנֶיךָ',
+      text: `Maître du monde, Toi qui nourris toute créature, éloigne de moi le souci et la honte liés au manque. Ouvre-moi une voie de subsistance digne et stable, et donne-moi la sagesse de reconnaître les opportunités qui se présentent. Que je garde confiance même dans les périodes difficiles, sans que l'inquiétude ne prenne toute la place. Et que cette prière soutienne aussi celui qui, ailleurs, traverse la même épreuve que moi en ce moment.`
+    },
+    refoua: {
+      heTitle: 'תְּפִלָּה עַל רְפוּאָה',
+      frTitle: 'Téfila — Refoua',
+      opening: 'יְהִי רָצוֹן מִלְּפָנֶיךָ',
+      text: `Maître du monde, Toi qui es le médecin de toute chair et le grand guérisseur, envoie une guérison complète, du corps et de l'âme, à celles et ceux qui souffrent. Donne aux médecins la sagesse d'agir avec justesse, et donne au malade la force de traverser l'épreuve sans perdre espoir. Que la souffrance s'allège, que le corps retrouve ses forces, et que la sérénité revienne. Que cette prière s'élève aussi pour la personne inconnue à qui je suis lié aujourd'hui dans cette même attente.`
+    },
+    shalombayit: {
+      heTitle: 'תְּפִלָּה עַל שְׁלוֹם בַּיִת',
+      frTitle: 'Téfila — Shalom Bayit',
+      opening: 'יְהִי רָצוֹן מִלְּפָנֶיךָ',
+      text: `Maître du monde, Toi qui fais la paix dans les hauteurs, apprends-moi à faire régner la paix dans mon propre foyer. Donne-moi la patience d'écouter avant de répondre, l'humilité de reconnaître mes torts, et la douceur de pardonner ce qui peut l'être. Que les tensions s'apaisent, que la communication se rétablisse, et que la maison redevienne un lieu de calme et d'amour. Et que cette prière aide aussi le foyer d'une personne inconnue qui, comme moi, cherche à retrouver la paix.`
+    },
+    hashpaa: {
+      heTitle: 'תְּפִלָּה עַל הַשְׁפָּעָה',
+      frTitle: "Téfila — Hashpa'a",
+      opening: 'יְהִי רָצוֹן מִלְּפָנֶיךָ',
+      text: `Maître du monde, Toi qui as tracé un chemin pour chaque âme, aide-moi à trouver le mien. Donne-moi la clarté pour reconnaître mes talents, le courage de les mettre au service des autres, et la patience d'avancer pas à pas sans me décourager. Que je puisse un jour rayonner et transmettre, à ma mesure, ce que j'aurai reçu. Et que cette prière accompagne aussi celui qui, comme moi, cherche encore sa voie.`
+    }
+  };
+
+  const overlay = document.getElementById('readerOverlay');
+  const readerNum = document.getElementById('readerNum');
+  const readerTitle = document.getElementById('readerTitle');
+  const readerContent = document.getElementById('readerContent');
+
+  function openTefila(cat){
+    const t = TEFILOT[cat];
+    if(!t) return;
+    readerNum.textContent = t.opening;
+    readerTitle.textContent = t.heTitle;
+    readerContent.innerHTML =
+      '<p style="text-align:center;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--stone);margin-bottom:22px;">' + t.frTitle + '</p>' +
+      '<p style="font-size:19px;line-height:1.85;color:var(--ink);max-width:520px;margin:0 auto;">' + t.text + '</p>';
+    overlay.classList.add('open');
+  }
+
+  document.getElementById('tefilotGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-cat]');
+    if(btn) openTefila(btn.dataset.cat);
+  });
+
+  document.getElementById('readerClose').addEventListener('click', () => overlay.classList.remove('open'));
+  document.getElementById('readerCloseBottom').addEventListener('click', () => overlay.classList.remove('open'));
+  overlay.addEventListener('click', (e) => { if(e.target === overlay) overlay.classList.remove('open'); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') overlay.classList.remove('open'); });
+</script>
+
+</body>
+</html>

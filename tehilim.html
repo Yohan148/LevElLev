@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tehilim — Lev El Lev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="solid">
+  <div class="wrap navrow">
+    <div class="brandmark">
+      <img src="assets/logo.png" alt="Lev El Lev" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="brandmark-fallback">
+        <span class="he">לב אל לב</span>
+        <span class="sub"><span class="he-sub">תפילה בשביל אחר</span> · Tefila Bishvil Acher</span>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="tehilim.html" class="active">Tehilim</a></li>
+        <li><a href="tikoun-haklali.html">Tikoun HaKlali</a>
+        <li><a href="likoute-tefilot.html">Likouté Téfilot</a></li>
+        <li><a href="conseils-rabbi-nahman.html">Conseils</a></li>
+        <li><a href="temoignages.html">Témoignages</a></li>
+      </ul>
+    </nav>
+    <a href="connexion.html" class="nav-cta">Se connecter</a>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-photo"></div>
+  <div class="page-hero-inner">
+    <div class="page-eyebrow">ספר תהלים</div>
+    <div class="page-title-he">תהלים</div>
+    <div class="page-title-fr">Les 150 Tehilim</div>
+    <p class="page-lead">Choisissez un chapitre à réciter — pour vous, pour votre binôme de prière, ou pour toute personne qui vous tient à cœur.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="tehilim-toolbar">
+      <input type="text" class="tehilim-search" id="search" placeholder="Aller au chapitre n°..." inputmode="numeric">
+    </div>
+    <div class="tehilim-grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="section" style="border-bottom:none;">
+  <div class="wrap intro-block">
+    <div class="kicker" style="font-size:14px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;">Une intention avant de commencer</div>
+    <p>Avant de réciter un Tehilim, prenez un instant : dites-vous que ces mots s'élèvent aussi pour la personne qui, quelque part, porte la même épreuve que vous — et qui, au même moment, prie peut-être pour vous.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="closing-he">הוּא נַעֲנֶה תְּחִלָּה</div>
+    <div class="foot-links">
+      <a href="tehilim.html">Tehilim</a>
+      <a href="tikoun-haklali.html">Tikoun HaKlali</a>
+      <a href="conseils-rabbi-nahman.html">Conseils</a>
+      <a href="temoignages.html">Témoignages</a>
+    </div>
+    <div class="copyright">לב אל לב — Tefila Bishvil Acher</div>
+  </div>
+</footer>
+
+<!-- Lecteur de Tehilim -->
+<div class="reader-overlay" id="readerOverlay">
+  <div class="reader-panel">
+    <button class="reader-close" id="readerClose" aria-label="Fermer">&times;</button>
+    <div class="reader-head">
+      <div class="reader-num" id="readerNum"></div>
+      <div class="reader-title" id="readerTitle"></div>
+    </div>
+    <div id="readerContent">
+      <p class="reader-loading">Chargement du texte…</p>
+    </div>
+    <div class="reader-actions">
+      <button class="btn-ghost" id="readerPrev">&larr; Précédent</button>
+      <a href="#" class="btn-ghost" id="readerSefariaLink" target="_blank" rel="noopener">Voir sur Sefaria</a>
+      <button class="btn-gold" id="readerNext">Suivant &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const grid = document.getElementById('grid');
+  for(let i=1;i<=150;i++){
+    const tile = document.createElement('button');
+    tile.className = 'tehilim-tile';
+    tile.dataset.num = i;
+    tile.textContent = i;
+    tile.addEventListener('click', () => openReader(i));
+    grid.appendChild(tile);
+  }
+
+  document.getElementById('search').addEventListener('input', (e) => {
+    const val = e.target.value.trim();
+    document.querySelectorAll('.tehilim-tile').forEach(t => {
+      if(!val){ t.classList.remove('hidden'); return; }
+      t.classList.toggle('hidden', t.dataset.num !== val);
+    });
+  });
+
+  const overlay = document.getElementById('readerOverlay');
+  const readerNum = document.getElementById('readerNum');
+  const readerTitle = document.getElementById('readerTitle');
+  const readerContent = document.getElementById('readerContent');
+  const readerSefariaLink = document.getElementById('readerSefariaLink');
+  const readerPrev = document.getElementById('readerPrev');
+  const readerNext = document.getElementById('readerNext');
+  let currentNum = null;
+
+  async function openReader(num){
+    currentNum = num;
+    overlay.classList.add('open');
+    readerNum.textContent = 'תהלים · Tehilim ' + num;
+    readerTitle.textContent = 'פרק ' + num;
+    readerContent.innerHTML = '<p class="reader-loading">Chargement du texte…</p>';
+    readerSefariaLink.href = 'https://www.sefaria.org/Psalms.' + num + '?lang=he';
+    readerPrev.disabled = (num <= 1);
+    readerPrev.style.opacity = readerPrev.disabled ? '0.4' : '1';
+    readerNext.disabled = (num >= 150);
+    readerNext.style.opacity = readerNext.disabled ? '0.4' : '1';
+
+    try{
+      const res = await fetch('https://www.sefaria.org/api/texts/Psalms.' + num + '?context=0');
+      const data = await res.json();
+      const heArr = Array.isArray(data.he) ? data.he : [data.he];
+      const heText = heArr.filter(Boolean).map(v => v.replace(/<[^>]*>/g,'')).join(' ');
+      if(heText){
+        readerContent.innerHTML = '<div class="reader-body">' + heText + '</div>';
+      } else {
+        throw new Error('empty');
+      }
+    }catch(err){
+      readerContent.innerHTML = '<p class="reader-error">Le texte n\'a pas pu être chargé automatiquement. <a href="https://www.sefaria.org/Psalms.' + num + '?lang=he" target="_blank" rel="noopener">Consulter le Tehilim ' + num + ' sur Sefaria</a>.</p>';
+    }
+  }
+
+  readerPrev.addEventListener('click', () => { if(currentNum > 1) openReader(currentNum - 1); });
+  readerNext.addEventListener('click', () => { if(currentNum < 150) openReader(currentNum + 1); });
+
+  document.getElementById('readerClose').addEventListener('click', () => overlay.classList.remove('open'));
+  overlay.addEventListener('click', (e) => { if(e.target === overlay) overlay.classList.remove('open'); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') overlay.classList.remove('open'); });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion — Lev El Lev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .form-wrap{max-width:440px;margin:0 auto;}
+  .field{margin-bottom:26px;}
+  .field label{display:block;font-size:16px;color:var(--gold-deep);margin-bottom:8px;letter-spacing:0.3px;}
+  .field input{
+    width:100%;background:#ffffff;border:1px solid var(--hairline);color:var(--ink);
+    font-family:'Cormorant Garamond', serif;font-size:19px;padding:13px 18px;border-radius:2px;
+  }
+  .field input:focus{border-color:var(--gold);outline:none;}
+  .submit-row{margin-top:36px;text-align:center;}
+  .submit-row button{
+    background:linear-gradient(180deg, var(--gold-bright), var(--gold-deep));
+    color:#fbf6ea;font-family:'Cormorant Garamond', serif;font-weight:600;font-size:19px;
+    padding:15px 40px;border-radius:2px;letter-spacing:0.3px;width:100%;
+  }
+  .form-note{max-width:440px;margin:26px auto 0;text-align:center;color:var(--stone);font-size:16px;}
+  .form-note a{color:var(--gold-deep);text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<header class="solid">
+  <div class="wrap navrow">
+    <div class="brandmark">
+      <img src="assets/logo.png" alt="Lev El Lev" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="brandmark-fallback">
+        <span class="he">לב אל לב</span>
+        <span class="sub"><span class="he-sub">תפילה בשביל אחר</span> · Tefila Bishvil Acher</span>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="tehilim.html">Tehilim</a></li>
+        <li><a href="likoute-tefilot.html">Likouté Téfilot</a></li>
+        <li><a href="tikoun-haklali.html">Tikoun HaKlali</a></li>
+        <li><a href="conseils-rabbi-nahman.html">Conseils</a></li>
+        <li><a href="temoignages.html">Témoignages</a></li>
+      </ul>
+    </nav>
+    <a href="inscription.html" class="nav-cta">S'inscrire</a>
+  </div>
+</header>
+
+<section class="page-hero" style="min-height:34vh;">
+  <div class="page-hero-photo"></div>
+  <div class="page-hero-inner">
+    <div class="page-eyebrow">כניסה</div>
+    <div class="page-title-he">כניסה</div>
+    <div class="page-title-fr">Se connecter</div>
+  </div>
+</section>
+
+<section class="section" style="border-bottom:none;">
+  <div class="wrap">
+    <form class="form-wrap" id="connexionForm" novalidate>
+      <div class="field">
+        <label for="email">Adresse email</label>
+        <input type="email" id="email" name="email" placeholder="vous@exemple.com" required>
+      </div>
+      <div class="field">
+        <label for="motdepasse">Mot de passe</label>
+        <input type="password" id="motdepasse" name="motdepasse" required>
+      </div>
+      <div class="submit-row">
+        <button type="submit">Se connecter</button>
+      </div>
+    </form>
+    <p class="form-note" id="loginError" style="display:none;color:var(--red-muted);"></p>
+    <p class="form-note">Pas encore inscrit·e ? <a href="inscription.html">Rejoindre le cercle de prière</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="closing-he">הוּא נַעֲנֶה תְּחִלָּה</div>
+    <div class="foot-links">
+      <a href="tehilim.html">Tehilim</a>
+      <a href="tikoun-haklali.html">Tikoun HaKlali</a>
+      <a href="likoute-tefilot.html">Likouté Téfilot</a>
+      <a href="conseils-rabbi-nahman.html">Conseils</a>
+      <a href="temoignages.html">Témoignages</a>
+    </div>
+    <div class="copyright">לב אל לב — Tefila Bishvil Acher</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+  const SUPABASE_URL = 'https://ttjtmjioozwueyljsbpu.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_HQJIetQe6ApTK8IoxNKz7Q_dALbr6nJ';
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  const form = document.getElementById('connexionForm');
+  const errorNote = document.getElementById('loginError');
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    if(!this.checkValidity()){ this.reportValidity(); return; }
+
+    errorNote.style.display = 'none';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Connexion…';
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('motdepasse').value;
+
+    const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+    if(error){
+      errorNote.textContent = 'Email ou mot de passe incorrect.';
+      errorNote.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Se connecter';
+      return;
+    }
+
+    window.location.href = 'dashboard.html';
+  });
+</script>
+
+</body>
+</html>

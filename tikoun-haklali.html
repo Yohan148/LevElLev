@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tikoun HaKlali — Lev El Lev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="solid">
+  <div class="wrap navrow">
+    <div class="brandmark">
+      <img src="assets/logo.png" alt="Lev El Lev" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="brandmark-fallback">
+        <span class="he">לב אל לב</span>
+        <span class="sub"><span class="he-sub">תפילה בשביל אחר</span> · Tefila Bishvil Acher</span>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="tehilim.html">Tehilim</a></li>
+        <li><a href="tikoun-haklali.html" class="active">Tikoun HaKlali</a></li>
+        <li><a href="likoute-tefilot.html">Likouté Téfilot</a></li>
+        <li><a href="conseils-rabbi-nahman.html">Conseils</a></li>
+        <li><a href="temoignages.html">Témoignages</a></li>
+      </ul>
+    </nav>
+    <a href="connexion.html" class="nav-cta">Se connecter</a>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-photo"></div>
+  <div class="page-hero-inner">
+    <div class="page-eyebrow">תיקון הכללי</div>
+    <div class="page-title-he">תיקון הכללי</div>
+    <div class="page-title-fr">Le Tikoun HaKlali</div>
+    <p class="page-lead">Les dix Tehilim réunis par Rabbi Nahman de Breslev, à réciter dans l'ordre, en une seule fois.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap intro-block">
+    <div class="kicker" style="font-size:14px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;">D'où vient ce Tikoun</div>
+    <p>En 1806, Rabbi Nahman de Breslev enseigna qu'une réparation profonde de l'âme pouvait s'opérer par la récitation de dix Tehilim précis, correspondant selon lui aux dix formes de louange qui traversent tout le livre des Psaumes. Ce n'est qu'en 1810 qu'il révéla à ses proches disciples la liste exacte de ces dix chapitres.</p>
+    <p>Depuis, le Tikoun HaKlali — littéralement la « Réparation Générale » — est récité par de nombreux fidèles comme un remède global : pour l'âme, pour le corps, et pour toute forme de détresse. Les dix Tehilim se disent à la suite, sans interruption, dans l'ordre indiqué ci-dessous.</p>
+  </div>
+</section>
+
+<section class="section" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="tikkoun-grid" id="tikkounGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="closing-he">הוּא נַעֲנֶה תְּחִלָּה</div>
+    <div class="foot-links">
+      <a href="tehilim.html">Tehilim</a>
+      <a href="tikoun-haklali.html">Tikoun HaKlali</a>
+      <a href="likoute-tefilot.html">Likouté Téfilot</a>
+      <a href="conseils-rabbi-nahman.html">Conseils</a>
+      <a href="temoignages.html">Témoignages</a>
+    </div>
+    <div class="copyright">לב אל לב — Tefila Bishvil Acher</div>
+  </div>
+</footer>
+
+<!-- Lecteur de Tehilim -->
+<div class="reader-overlay" id="readerOverlay">
+  <div class="reader-panel">
+    <button class="reader-close" id="readerClose" aria-label="Fermer">&times;</button>
+    <div class="reader-head">
+      <div class="reader-num" id="readerNum"></div>
+      <div class="reader-title" id="readerTitle"></div>
+    </div>
+    <div id="readerContent">
+      <p class="reader-loading">Chargement du texte…</p>
+    </div>
+    <div class="reader-actions">
+      <button class="btn-ghost" id="readerPrev">&larr; Précédent</button>
+      <a href="#" class="btn-ghost" id="readerSefariaLink" target="_blank" rel="noopener">Voir sur Sefaria</a>
+      <button class="btn-gold" id="readerNext">Suivant &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const TIKKOUN_PSALMS = [16, 32, 41, 42, 59, 77, 90, 105, 137, 150];
+  const grid = document.getElementById('tikkounGrid');
+  TIKKOUN_PSALMS.forEach((num, idx) => {
+    const tile = document.createElement('button');
+    tile.className = 'tikkoun-tile';
+    tile.innerHTML = '<span class="ord">' + (idx+1) + (idx===0?'ère':'ème') + '</span><span class="num">' + num + '</span>';
+    tile.addEventListener('click', () => openReader(num));
+    grid.appendChild(tile);
+  });
+
+  const overlay = document.getElementById('readerOverlay');
+  const readerNum = document.getElementById('readerNum');
+  const readerTitle = document.getElementById('readerTitle');
+  const readerContent = document.getElementById('readerContent');
+  const readerSefariaLink = document.getElementById('readerSefariaLink');
+  const readerPrev = document.getElementById('readerPrev');
+  const readerNext = document.getElementById('readerNext');
+  let currentIdx = null;
+
+  async function openReader(num){
+    currentIdx = TIKKOUN_PSALMS.indexOf(num);
+    overlay.classList.add('open');
+    readerNum.textContent = 'תהלים · Tehilim ' + num + ' · ' + (currentIdx+1) + '/10';
+    readerTitle.textContent = 'פרק ' + num;
+    readerContent.innerHTML = '<p class="reader-loading">Chargement du texte…</p>';
+    readerSefariaLink.href = 'https://www.sefaria.org/Psalms.' + num + '?lang=he';
+    readerPrev.disabled = (currentIdx <= 0);
+    readerPrev.style.opacity = readerPrev.disabled ? '0.4' : '1';
+    readerNext.disabled = (currentIdx >= TIKKOUN_PSALMS.length - 1);
+    readerNext.style.opacity = readerNext.disabled ? '0.4' : '1';
+
+    try{
+      const res = await fetch('https://www.sefaria.org/api/texts/Psalms.' + num + '?context=0');
+      const data = await res.json();
+      const heArr = Array.isArray(data.he) ? data.he : [data.he];
+      const heText = heArr.filter(Boolean).map(v => v.replace(/<[^>]*>/g,'')).join(' ');
+      if(heText){
+        readerContent.innerHTML = '<div class="reader-body">' + heText + '</div>';
+      } else {
+        throw new Error('empty');
+      }
+    }catch(err){
+      readerContent.innerHTML = '<p class="reader-error">Le texte n\'a pas pu être chargé automatiquement. <a href="https://www.sefaria.org/Psalms.' + num + '?lang=he" target="_blank" rel="noopener">Consulter le Tehilim ' + num + ' sur Sefaria</a>.</p>';
+    }
+  }
+
+  readerPrev.addEventListener('click', () => { if(currentIdx > 0) openReader(TIKKOUN_PSALMS[currentIdx - 1]); });
+  readerNext.addEventListener('click', () => { if(currentIdx < TIKKOUN_PSALMS.length - 1) openReader(TIKKOUN_PSALMS[currentIdx + 1]); });
+
+  document.getElementById('readerClose').addEventListener('click', () => overlay.classList.remove('open'));
+  overlay.addEventListener('click', (e) => { if(e.target === overlay) overlay.classList.remove('open'); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') overlay.classList.remove('open'); });
+</script>
+
+</body>
+</html>
